@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -11,13 +10,174 @@
     <header>
         <h1>Central de Utilidades</h1>
         <p>Ferramentas simples e práticas para resolver situações do dia a dia.</p>
+        <nav class="menu-navegacao">
+            <button type="button" class="btn-nav ativo" data-alvo="secao-inicio">Início</button>
+            <button type="button" class="btn-nav" data-alvo="secao-descontos">Descontos</button>
+            <button type="button" class="btn-nav" data-alvo="secao-parcelas">Parcelas</button>
+            <button type="button" class="btn-nav" data-alvo="secao-investimentos">Investimentos</button>
+            <button type="button" class="btn-nav" data-alvo="secao-despesas">Divisor de Despesas</button>
+        </nav>
     </header>
 
     <main>
-        <section class="apresentacao">
-            <h2>Sobre o Projeto</h2>
-            <p>Este projeto reúne quatro ferramentas úteis para o cotidiano: Calculadora de Descontos, Calculadora de Parcelas, Simulador de Investimentos e Divisor de Despesas.</p>
-            <p><strong>Nota (Etapa 1):</strong> As ferramentas são executadas automaticamente via caixas de diálogo (prompt e alert). Recarregue a página para usar novamente.</p>
+        <!-- TELA INICIAL (CARTÕES DAS FERRAMENTAS) -->
+        <section id="secao-inicio" class="tela ativa">
+            <div class="apresentacao">
+                <h2>Escolha uma ferramenta</h2>
+                <p>Selecione uma das utilidades abaixo ou use o menu superior para realizar seus cálculos diretamente na página.</p>
+            </div>
+
+            <div class="grade-cards">
+                <div class="card">
+                    <h3>Calculadora de Descontos</h3>
+                    <p>Descubra quanto você economiza e o valor final de um produto após o desconto.</p>
+                    <button type="button" class="btn-primario btn-abrir" data-alvo="secao-descontos">Calcular Desconto &rarr;</button>
+                </div>
+
+                <div class="card">
+                    <h3>Calculadora de Parcelas</h3>
+                    <p>Calcule o valor de cada parcela de uma compra sem cobrança de juros.</p>
+                    <button type="button" class="btn-primario btn-abrir" data-alvo="secao-parcelas">Calcular Parcelas &rarr;</button>
+                </div>
+
+                <div class="card">
+                    <h3>Simulador de Investimentos</h3>
+                    <p>Simule o crescimento de um investimento ao longo do tempo com aportes mensais.</p>
+                    <button type="button" class="btn-primario btn-abrir" data-alvo="secao-investimentos">Simular Investimento &rarr;</button>
+                </div>
+
+                <div class="card">
+                    <h3>Divisor de Despesas</h3>
+                    <p>Adicione despesas compartilhadas e descubra quanto cada pessoa deve pagar.</p>
+                    <button type="button" class="btn-primario btn-abrir" data-alvo="secao-despesas">Dividir Despesas &rarr;</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- FERRAMENTA 1: CALCULADORA DE DESCONTOS -->
+        <section id="secao-descontos" class="tela">
+            <button type="button" class="btn-voltar" data-alvo="secao-inicio">&larr; Voltar para o início</button>
+            <h2>Calculadora de Descontos</h2>
+            <p class="subtitulo">Descubra quanto você economiza em uma compra.</p>
+
+            <div class="painel-ferramenta">
+                <form id="form-descontos" class="formulario">
+                    <div class="campo">
+                        <label for="desc-preco">Preço original (R$):</label>
+                        <input type="number" id="desc-preco" step="0.01" placeholder="Ex: 200.00" required>
+                    </div>
+                    <div class="campo">
+                        <label for="desc-percentual">Desconto (%):</label>
+                        <input type="number" id="desc-percentual" step="0.01" placeholder="Ex: 15" required>
+                    </div>
+                    <button type="submit" class="btn-primario">Calcular Desconto</button>
+                </form>
+
+                <div id="resultado-descontos" class="caixa-resultado">
+                    <p class="placeholder-resultado">Preencha os campos e clique em calcular.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FERRAMENTA 2: CALCULADORA DE PARCELAS -->
+        <section id="secao-parcelas" class="tela">
+            <button type="button" class="btn-voltar" data-alvo="secao-inicio">&larr; Voltar para o início</button>
+            <h2>Calculadora de Parcelas</h2>
+            <p class="subtitulo">Calcule o valor das parcelas de uma compra (sem juros).</p>
+
+            <div class="painel-ferramenta">
+                <form id="form-parcelas" class="formulario">
+                    <div class="campo">
+                        <label for="parc-valor">Valor total da compra (R$):</label>
+                        <input type="number" id="parc-valor" step="0.01" placeholder="Ex: 1200.00" required>
+                    </div>
+                    <div class="campo">
+                        <label for="parc-quantidade">Quantidade de parcelas:</label>
+                        <input type="number" id="parc-quantidade" step="1" placeholder="Ex: 6" required>
+                    </div>
+                    <button type="submit" class="btn-primario">Calcular Parcelas</button>
+                </form>
+
+                <div id="resultado-parcelas" class="caixa-resultado">
+                    <p class="placeholder-resultado">Preencha os campos e clique em calcular.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FERRAMENTA 3: SIMULADOR DE INVESTIMENTOS -->
+        <section id="secao-investimentos" class="tela">
+            <button type="button" class="btn-voltar" data-alvo="secao-inicio">&larr; Voltar para o início</button>
+            <h2>Simulador de Investimentos</h2>
+            <p class="subtitulo">Simule o crescimento de um investimento ao longo do tempo.</p>
+
+            <div class="painel-ferramenta">
+                <form id="form-investimentos" class="formulario">
+                    <div class="campo">
+                        <label for="inv-inicial">Investimento inicial (R$):</label>
+                        <input type="number" id="inv-inicial" step="0.01" placeholder="Ex: 1000.00" required>
+                    </div>
+                    <div class="campo">
+                        <label for="inv-aporte">Aporte mensal (R$):</label>
+                        <input type="number" id="inv-aporte" step="0.01" placeholder="Ex: 200.00" required>
+                    </div>
+                    <div class="campo">
+                        <label for="inv-taxa">Taxa de rendimento mensal (%):</label>
+                        <input type="number" id="inv-taxa" step="0.01" placeholder="Ex: 1.00" required>
+                    </div>
+                    <div class="campo">
+                        <label for="inv-meses">Período (meses):</label>
+                        <input type="number" id="inv-meses" step="1" placeholder="Ex: 12" required>
+                    </div>
+                    <button type="submit" class="btn-primario">Simular Investimento</button>
+                </form>
+
+                <div id="resultado-investimentos" class="caixa-resultado">
+                    <p class="placeholder-resultado">Preencha os dados da simulação para ver o rendimento.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FERRAMENTA 4: DIVISOR DE DESPESAS -->
+        <section id="secao-despesas" class="tela">
+            <button type="button" class="btn-voltar" data-alvo="secao-inicio">&larr; Voltar para o início</button>
+            <h2>Divisor de Despesas</h2>
+            <p class="subtitulo">Descubra quanto cada pessoa deve pagar em uma conta compartilhada.</p>
+
+            <div class="painel-ferramenta">
+                <div class="formulario">
+                    <form id="form-adicionar-despesa" class="subform-despesa">
+                        <div class="campo">
+                            <label for="desp-descricao">Descrição da despesa:</label>
+                            <input type="text" id="desp-descricao" placeholder="Ex: Almoço, Mercado..." required>
+                        </div>
+                        <div class="campo">
+                            <label for="desp-valor">Valor (R$):</label>
+                            <input type="number" id="desp-valor" step="0.01" placeholder="Ex: 80.00" required>
+                        </div>
+                        <button type="submit" class="btn-secundario">+ Adicionar Despesa</button>
+                    </form>
+
+                    <div id="mensagem-despesa" class="mensagem-alerta"></div>
+
+                    <div class="lista-container">
+                        <h3>Despesas incluídas</h3>
+                        <ul id="lista-despesas" class="lista-itens">
+                            <li class="item-vazio">Nenhuma despesa adicionada ainda.</li>
+                        </ul>
+                    </div>
+
+                    <div class="campo">
+                        <label for="desp-pessoas">Quantidade de pessoas:</label>
+                        <input type="number" id="desp-pessoas" step="1" min="1" value="2">
+                    </div>
+
+                    <button type="button" id="btn-calcular-divisao" class="btn-primario">Dividir Despesas</button>
+                </div>
+
+                <div id="resultado-despesas" class="caixa-resultado">
+                    <p class="placeholder-resultado">Adicione as despesas e informe o número de pessoas.</p>
+                </div>
+            </div>
         </section>
     </main>
 
