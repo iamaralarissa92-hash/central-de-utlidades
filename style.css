@@ -17,31 +17,315 @@ header {
     background-color: #0056b3;
     color: white;
     text-align: center;
-    padding: 30px 20px;
+    padding: 25px 20px 15px;
 }
 
 header h1 {
-    margin-bottom: 10px;
+    margin-bottom: 8px;
+}
+
+header p {
+    margin-bottom: 18px;
+    opacity: 0.9;
+}
+
+.menu-navegacao {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-nav {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 8px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.2s;
+}
+
+.btn-nav:hover, .btn-nav.ativo {
+    background-color: white;
+    color: #0056b3;
+    font-weight: bold;
 }
 
 main {
     flex: 1;
-    max-width: 800px;
+    width: 95%;
+    max-width: 900px;
     margin: 30px auto;
-    padding: 20px;
+    padding: 25px;
     background: white;
     border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-.apresentacao h2 {
+.tela {
+    display: none;
+}
+
+.tela.ativa {
+    display: block;
+}
+
+h2 {
     color: #0056b3;
-    margin-bottom: 15px;
+    margin-bottom: 8px;
+}
+
+.subtitulo {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.apresentacao {
+    margin-bottom: 25px;
 }
 
 .apresentacao p {
-    margin-bottom: 12px;
     line-height: 1.5;
+    color: #555;
+}
+
+/* Grade de Cards da Página Inicial */
+.grade-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    border: 1px solid #e0e6ed;
+    border-radius: 8px;
+    padding: 20px;
+    background-color: #fafbfc;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card h3 {
+    color: #0056b3;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 0.92rem;
+    color: #555;
+    line-height: 1.4;
+    margin-bottom: 18px;
+}
+
+/* Painel Interno das Ferramentas */
+.painel-ferramenta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.subform-despesa {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e0e6ed;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.campo label {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #444;
+}
+
+.campo input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.campo input:focus {
+    outline: none;
+    border-color: #0056b3;
+}
+
+/* Botões */
+.btn-primario {
+    background-color: #0056b3;
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-primario:hover {
+    background-color: #004494;
+}
+
+.btn-secundario {
+    background-color: #e7f1ff;
+    color: #0056b3;
+    border: 1px solid #0056b3;
+    padding: 9px 14px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-secundario:hover {
+    background-color: #d0e3ff;
+}
+
+.btn-voltar {
+    background: none;
+    border: none;
+    color: #0056b3;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+}
+
+.btn-voltar:hover {
+    text-decoration: underline;
+}
+
+/* Caixa de Resultados */
+.caixa-resultado {
+    background-color: #f0f7ff;
+    border: 1px solid #cce0ff;
+    border-radius: 8px;
+    padding: 20px;
+    min-height: 180px;
+}
+
+.caixa-resultado h3 {
+    color: #1e7e34;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #cce0ff;
+    padding-bottom: 8px;
+}
+
+.linha-resultado {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+.destaque-resultado {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #0056b3;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed #b3d1ff;
+}
+
+.placeholder-resultado {
+    color: #666;
+    font-style: italic;
+    text-align: center;
+    margin-top: 50px;
+}
+
+.erro-texto {
+    color: #c82333;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    padding: 12px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+}
+
+.mensagem-alerta {
+    font-size: 0.88rem;
+    color: #c82333;
+}
+
+/* Lista de Despesas */
+.lista-container h3 {
+    font-size: 0.95rem;
+    color: #444;
+    margin-bottom: 8px;
+}
+
+.lista-itens {
+    list-style: none;
+    border: 1px solid #e0e6ed;
+    border-radius: 5px;
+    max-height: 180px;
+    overflow-y: auto;
+    background-color: #fafafa;
+}
+
+.lista-itens li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border-bottom: 1px solid #eee;
+    font-size: 0.9rem;
+}
+
+.lista-itens li:last-child {
+    border-bottom: none;
+}
+
+.item-vazio {
+    color: #888;
+    font-style: italic;
+    justify-content: center !important;
+}
+
+.btn-remover {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.btn-remover:hover {
+    background-color: #b02a37;
+}
+
+.detalhe-lista {
+    margin-top: 12px;
+    font-size: 0.85rem;
+    color: #444;
+    background: white;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.detalhe-lista ul {
+    margin-left: 18px;
+    margin-top: 5px;
 }
 
 footer {
@@ -50,4 +334,11 @@ footer {
     background-color: #e9ecef;
     font-size: 0.9rem;
     color: #666;
+}
+
+/* Responsividade para celulares */
+@media (max-width: 700px) {
+    .painel-ferramenta {
+        grid-template-columns: 1fr;
+    }
 }
