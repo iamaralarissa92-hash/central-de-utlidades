@@ -6,7 +6,6 @@ Aplicação Web desenvolvida por *Larissa Iamara* para a disciplina de Programa�
 
 * *Página publicada:https://iamaralarissa92-hash.github.io/central-de-utlidades/
 
-* 
 
 ## Funcionalidades
 
